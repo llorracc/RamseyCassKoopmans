@@ -36,18 +36,18 @@
 
 The economy has a perfectly competitive production sector that uses a constant-returns-to-scale Cobb-Douglas production function\marginFootnote{States and controls are functions of time; time subscripts appear only where clarity needs them.}
 \begin{equation}\begin{gathered}\begin{aligned}
-                   \YLvl & =  \FFunc(\KLvl,\PtyLab \LLvl) = \KLvl^{\kapShare}(\PtyLab \LLvl)^{1-\kapShare}
+                   \yLvl & =  \FFunc(\kLvl,\PtyLab \NLvl) = \kLvl^{\kapShare}(\PtyLab \NLvl)^{1-\kapShare}
 \end{aligned}\end{gathered}\end{equation}
 to produce output using capital and labor.  Under perfect competition firms must make zero profits in equilibrium, which means, by \href{https://intertemporal-choice.github.io/content/appendices/mathematical/mathfactslist/\#fact-eulerstheorem}{Euler's theorem}, that\marginFootnote{An important insight here is that all of output is absorbed by payments to labor and to capital; there is nothing left over (say, to fund corporate research to invent new technologies to augment productivity). \href{https://intertemporal-choice.github.io/content/growth/endogenous/}{What Endogenous Growth Requires} starts from this point.}
 \begin{equation}
-  \YLvl = \FFunc_{\KLvl}\KLvl + \FFunc_{\LLvl}\LLvl , \qquad \FFunc_{\KLvl} \equiv \partial\YLvl/\partial\KLvl , \quad \FFunc_{\LLvl} \equiv \partial\YLvl/\partial\LLvl . \label{eq:RCK-outputExhausted}
+  \yLvl = \FFunc_{\kLvl}\kLvl + \FFunc_{\NLvl}\NLvl , \qquad \FFunc_{\kLvl} \equiv \partial\yLvl/\partial\kLvl , \quad \FFunc_{\NLvl} \equiv \partial\yLvl/\partial\NLvl . \label{eq:RCK-outputExhausted}
 \end{equation}
-Labor hours (the same as population) increase exogenously at a constant rate\marginFootnote{The population growth rate is written $\PopnGroRte$: $\PopnGroFac$ is the population's growth factor and $\lnat$ is the natural log, so $\PopnGroRte = \log \PopnGroFac$.}
+Labor supply is inelastic, so labor hours are the population, $\NLvl$, which increases exogenously at a constant rate\marginFootnote{The population growth rate is written $\PopnGroRte$: $\PopnGroFac$ is the population's growth factor and $\lnat$ is the natural log, so $\PopnGroRte = \log \PopnGroFac$.}
 \begin{equation}\begin{gathered}\begin{aligned}
-  \dot{\LLvl}/\LLvl & =  \PopnGroRte ,
+  \dot{\NLvl}/\NLvl & =  \PopnGroRte ,
 \end{aligned}\end{gathered}\end{equation}
-and $\PtyLab$ is an index of labor productivity that grows at rate\marginFootnote{This is ``labor-augmenting'' (Harrod-neutral) productivity growth: $\PtyLab$ multiplies labor, $\FFunc(\KLvl,\PtyLab \LLvl)$.
-The alternative is productivity $\PtyAgg$ that multiplies total output, $\PtyAgg \FFunc(\KLvl,\LLvl)$ (``Hicks-neutral'').
+and $\PtyLab$ is an index of labor productivity that grows at rate\marginFootnote{This is ``labor-augmenting'' (Harrod-neutral) productivity growth: $\PtyLab$ multiplies labor, $\FFunc(\kLvl,\PtyLab \NLvl)$.
+The alternative is productivity $\PtyAgg$ that multiplies total output, $\PtyAgg \FFunc(\kLvl,\NLvl)$ (``Hicks-neutral'').
 With any production function other than Cobb-Douglas, a steady state with constant growth rates requires progress to be labor-augmenting \citep{uzawaNeutral}.}
 \begin{equation}\begin{gathered}\begin{aligned}
   \dot{\PtyLab }/\PtyLab  & =  \PtyGroRte.
@@ -55,18 +55,18 @@ With any production function other than Cobb-Douglas, a steady state with consta
 
 Technological progress thus lets each worker produce ever more with the same physical capital.
 
-The quantity $\PtyLab \LLvl$ is the number of ``efficiency units'' of labor.
+The quantity $\PtyLab \NLvl$ is the number of ``efficiency units'' of labor.
 
 Aggregate capital accumulates according to
 \begin{equation}\begin{gathered}\begin{aligned}
-  \dot{\KLvl} & =  \YLvl - \CLvl - \deprRte \KLvl \label{eq:Kdotlevel}.
+  \dot{\kLvl} & =  \yLvl - \cLvl - \deprRte \kLvl \label{eq:Kdotlevel}.
 \end{aligned}\end{gathered}\end{equation}
 
-Lower case variables are the upper case version divided by efficiency units,\marginFootnote{NOT per capita; this makes the ``\hyperref[sec:RCK-SteadyState]{balanced growth}'' path a steady state.} so $\yNrm = \YLvl/(\PtyLab \LLvl) = (\KLvl/(\PtyLab \LLvl))^{\kapShare} = \kNrm^{\kapShare}$. Since $\kNrm = \KLvl/(\PtyLab \LLvl)$,
+A plain letter is its bold level divided by efficiency units,\marginFootnote{NOT per capita; this makes the ``\hyperref[sec:RCK-SteadyState]{balanced growth}'' path a steady state.} so $\yNrm = \yLvl/(\PtyLab \NLvl) = (\kLvl/(\PtyLab \NLvl))^{\kapShare} = \kNrm^{\kapShare}$. Since $\kNrm = \kLvl/(\PtyLab \NLvl)$,
 \begin{equation}
-  \dot{\kNrm}/\kNrm = \dot{\KLvl}/\KLvl - \dot{\PtyLab}/\PtyLab - \dot{\LLvl}/\LLvl = \dot{\KLvl}/\KLvl - (\PtyGroRte +\PopnGroRte),
+  \dot{\kNrm}/\kNrm = \dot{\kLvl}/\kLvl - \dot{\PtyLab}/\PtyLab - \dot{\NLvl}/\NLvl = \dot{\kLvl}/\kLvl - (\PtyGroRte +\PopnGroRte),
 \end{equation}
-so dividing \eqref{eq:Kdotlevel} by $\PtyLab \LLvl$ and using it gives
+so dividing \eqref{eq:Kdotlevel} by $\PtyLab \NLvl$ and using it gives
 \begin{equation}
   \dot{\kNrm} = \fFunc(\kNrm) - \cNrm - (\PtyGroRte +\PopnGroRte+\deprRte) \kNrm . \label{eq:RCK-kdot}
 \end{equation}
@@ -93,16 +93,16 @@ One more unit of $\kNrm$ adds $\fFunc^{\prime}(\kNrm)$ to output, but holding it
 Now suppose a social planner maximizes the discounted
 sum of CRRA utility from per capita consumption, with time preference rate $\discRte$:\marginFootnote{This objective counts each date's per capita utility once, as \citet{blanchard&fischer:text} do. \citet{romer:text} weights it by the size of the population, which replaces $\discRte$ with $\discRte-\PopnGroRte$ below, and takes $\PopnGroRte$ out of the steady-state condition.}
 \begin{equation}
-  \max \int_{0}^{\infty} \left(\frac{(\CLvl/\LLvl)^{1-\CRRA}}{1-\CRRA}\right) e^{-\discRte  t}\,dt . \label{eq:RCK-maxprob}
+  \max \int_{0}^{\infty} \left(\frac{(\cLvl/\NLvl)^{1-\CRRA}}{1-\CRRA}\right) e^{-\discRte  t}\,dt . \label{eq:RCK-maxprob}
 \end{equation}
 
-But $\CLvl/\LLvl = \PtyLab (\CLvl/(\PtyLab \LLvl))= \PtyLab \cNrm$.  Recall that for a variable growing at rate $\PtyGroRte$,
+But $\cLvl/\NLvl = \PtyLab (\cLvl/(\PtyLab \NLvl))= \PtyLab \cNrm$.  Recall that for a variable growing at rate $\PtyGroRte$,
 \begin{equation}\begin{gathered}\begin{aligned}
   \PtyLab _{t} & =  \PtyLab _{0}e^{\PtyGroRte t} ,
 \end{aligned}\end{gathered}\end{equation}
 so if productivity at date 0 is $\PtyLab_{0}$, at date $t$
 \begin{equation}\begin{gathered}\begin{aligned}
-  \CLvl/\LLvl & =  \cNrm\PtyLab   \\
+  \cLvl/\NLvl & =  \cNrm\PtyLab   \\
                & =  \cNrm\PtyLab _{0}e^{\PtyGroRte t}. \label{eq:cRat}
 \end{aligned}\end{gathered}\end{equation}
 Since $\PtyLab_{0}$ multiplies consumption at every date, it only scales the objective, by the positive constant $\PtyLab_{0}^{1-\CRRA}$, so we can impose $\PtyLab_{0}=1$ without loss of generality.
@@ -166,7 +166,7 @@ This Euler equation is called the ``Keynes-Ramsey rule,'' because Ramsey derived
 with an explanation attributed to Keynes.
 Apart from the $-\PtyGroRte$, which comes from measuring consumption per efficiency unit, it is like \href{https://intertemporal-choice.github.io/content/consumption/perfforesightcrra/#eq-pfcrra-cgrow}{the Euler equation in the perfect foresight CRRA model} in continuous time, with two differences: the return that matters is $\rfree-\PopnGroRte$ rather than $\rfree$, because population growth dilutes each person's capital, and that return varies over time as $\fFunc^{\prime}(\kNrm)$ does.
 
-Since per capita consumption is $\CLvl/\LLvl = \cNrm \PtyLab$, it grows at $\dot{\cNrm}/\cNrm + \PtyGroRte = \CRRA^{-1}(\fFunc^{\prime}(\kNrm)-(\PopnGroRte+\deprRte)-\discRte)$: the same formula, as a function of $\kNrm$, as in the model with no productivity growth, the \hyperref[eq:cdotOc]{Euler equation} with $\PtyGroRte=0$. Productivity growth matters only through $\kNrm$.
+Since per capita consumption is $\cLvl/\NLvl = \cNrm \PtyLab$, it grows at $\dot{\cNrm}/\cNrm + \PtyGroRte = \CRRA^{-1}(\fFunc^{\prime}(\kNrm)-(\PopnGroRte+\deprRte)-\discRte)$: the same formula, as a function of $\kNrm$, as in the model with no productivity growth, the \hyperref[eq:cdotOc]{Euler equation} with $\PtyGroRte=0$. Productivity growth matters only through $\kNrm$.
 
 \section{The Steady State}\label{sec:RCK-SteadyState}
 
@@ -282,7 +282,7 @@ More patient households give up consumption now to build capital, and are repaid
   depreciation rate                      & $\deprRte$                           & none                        & $\delta$            \\
   capital per efficiency unit            & $\kNrm$                              & $k$                         & $k$                 \\
   consumption per efficiency unit        & $\cNrm$                              & $c$                         & $c$                 \\
-  consumption per person                 & $\CLvl/\LLvl$                        & $C$                         & $\tilde{c}$         \\
+  consumption per person                 & $\cLvl/\NLvl$                        & $C$                         & $\tilde{c}$         \\
   rate that discounts $\uFunc(\cNrm)$    & $\discRte-(1-\CRRA)\PtyGroRte$       & $\rho-n-(1-\theta)g$        & $\rho-n-(1-\theta)g$
 \end{tabular}
 \end{center}
