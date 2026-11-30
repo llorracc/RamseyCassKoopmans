@@ -207,13 +207,13 @@ The two loci, drawn in figure~\ref{fig:RamseySSPlot} for two rates of productivi
 \item down and to the left, above the locus and to the right of $\Steady{\kNrm}$;
 \item down and to the right, below the locus and to the right of $\Steady{\kNrm}$.
 \end{itemize}
-Only in the regions where it moves up and to the right, or down and to the left, does the economy head toward the steady state, and those are the regions the saddle path of figure~\ref{fig:RamseySaddlePlot} runs through.
+Only in the regions where it moves up and to the right, or down and to the left, does the economy head toward the steady state, and those are the regions the saddle path of figure~\ref{fig:RamseySaddlePlot} runs through.\marginFootnote{This handout's figures are drawn by its \href{\Notebook}{figure notebook}. Run it in your browser, with nothing to install, in \href{\BookNotebookLite}{JupyterLite}, or open it in \href{\NotebookColab}{Colab} or \href{\NotebookBinder}{Binder}.\footnoteLabel{RamseyCassKoopmans-FigureNotebook}}
 
 \begin{figure}
   \caption{$\dot{\cNrm}/\cNrm =0 $ and $\dot{\kNrm}=0$ Loci}\label{fig:RamseySSPlot}
   \includegraphics[width=6in]{\FigDir/RamseySSPlot.png}
 
-  \small Note: With $\CRRA=2$, $\kapShare=0.3$, $\discRte=0.02$, $\PopnGroRte=0.01$ and $\deprRte=0.08$, and productivity growth $\PtyGroRte$ of 0.03 (low) or 0.06 (high); the dotted line marks the golden rule when $\PtyGroRte$ is low. Drawn by the \href{\Notebook}{notebook}; run it in your browser with nothing to install, in \href{\BookNotebookLite}{JupyterLite}, or open it in \href{\NotebookColab}{Colab} or \href{\NotebookBinder}{Binder}.
+  \small Note: With $\CRRA=2$, $\kapShare=0.3$, $\discRte=0.02$, $\PopnGroRte=0.01$ and $\deprRte=0.08$, and productivity growth $\PtyGroRte$ of 0.03 (low) or 0.06 (high); the dotted line marks the golden rule when $\PtyGroRte$ is low. \LiveVersion{RamseyCassKoopmans-FigureNotebook}
 \end{figure}
 
 \section{Transition}
@@ -243,7 +243,7 @@ This is the model's speed of convergence. With the notebook's parameters it is 0
   \caption{Transition to the Steady State}\label{fig:RamseySaddlePlot}
   \includegraphics[width=6in]{\FigDir/RamseySaddlePlot.png}
 
-  \small Note: The same economy, with $\PtyGroRte=0.03$. From $\kNrm=0.5$, consumption 10 percent above the saddle path runs the capital stock down to zero, and consumption 10 percent below it accumulates capital past the golden rule, marked by the dotted line. Drawn by the \href{\Notebook}{notebook}; run it in your browser with nothing to install, in \href{\BookNotebookLite}{JupyterLite}, or open it in \href{\NotebookColab}{Colab} or \href{\NotebookBinder}{Binder}.
+  \small Note: The same economy, with $\PtyGroRte=0.03$. From $\kNrm=0.5$, consumption 10 percent above the saddle path runs the capital stock down to zero, and consumption 10 percent below it accumulates capital past the golden rule, marked by the dotted line. \LiveVersion{RamseyCassKoopmans-FigureNotebook}
 \end{figure}
 
 The saddle path has, in general, no analytical solution, so the transition must be computed. The \href{\Notebook}{notebook} computes it by the ``time elimination'' method \citep{Mulligan&sm:transdynam}: along the path, $d\cNrm/d\kNrm = \dot{\cNrm}/\dot{\kNrm}$, a differential equation in $\kNrm$ alone, which it solves outward from the steady state, starting along the saddle path's slope there. The notebook derives the method and draws the handout's figures; run it in your browser with nothing to install, in \href{\BookNotebookLite}{JupyterLite}, or open it in \href{\NotebookColab}{Colab} or \href{\NotebookBinder}{Binder}. \citet{judd:book} covers numerical methods for saddle paths more generally.
@@ -260,7 +260,7 @@ Capital is accumulated, so $\kNrm$ cannot jump, but $\cNrm$ can, and it must jum
   \caption{Response to a Fall in the Time Preference Rate}\label{fig:RamseyTimePrefFall}
   \includegraphics[width=6in]{\FigDir/RamseyTimePrefFall.png}
 
-  \small Note: The same economy, with $\PtyGroRte=0.03$, when $\discRte$ falls from 0.02 to 0.005; the view is enlarged around the two steady states. Consumption jumps down from the old steady state, the open circle, onto the new saddle path, and the economy then moves along it to the new steady state, still below the golden rule, marked by the dotted line. Drawn by the \href{\Notebook}{notebook}; run it in your browser with nothing to install, in \href{\BookNotebookLite}{JupyterLite}, or open it in \href{\NotebookColab}{Colab} or \href{\NotebookBinder}{Binder}.
+  \small Note: The same economy, with $\PtyGroRte=0.03$, when $\discRte$ falls from 0.02 to 0.005; the view is enlarged around the two steady states. Consumption jumps down from the old steady state, the open circle, onto the new saddle path, and the economy then moves along it to the new steady state, still below the golden rule, marked by the dotted line. \LiveVersion{RamseyCassKoopmans-FigureNotebook}
 \end{figure}
 
 More patient households give up consumption now to build capital, and are repaid with more consumption later. Per capita consumption, $\cNrm\PtyLab$, jumps down in the same proportion as $\cNrm$, grows faster than $\PtyGroRte$ during the transition, and grows at $\PtyGroRte$ again once the economy reaches the new steady state.

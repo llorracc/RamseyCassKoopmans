@@ -245,6 +245,10 @@ def tabular_words(m):
 
 
 def handout_words(t):
+    # A figure note's last words, "[live version]", linked to the footnote with the notebook's links (book #162;
+    # Chris, 2026-11-27 22:11:09 EST), and that footnote's label.
+    t = re.sub(r'\\LiveVersion\{[^}]*\}', ' LIVEVERSION ', t)
+    t = re.sub(r'\\footnoteLabel\{[^}]*\}', '', t)
     t = re.sub(COMMENT, '', t, flags=re.M)
     t = re.sub(r'\\begin\{tabular\}\{[^}]*\}(.*?)\\end\{tabular\}', tabular_words, t, flags=re.S)
     t = re.sub(r'\\(begin|end)\{center\}', '', t)
@@ -269,6 +273,8 @@ def book_rewrite(b, used):
     for pattern, replacement, _ in ACCEPTED_REWRITES:
         b, count = re.subn(pattern, replacement, b)
         used[pattern] = used.get(pattern, 0) + count
+    # "[live version]", the link a figure's note ends with: [[live version]](#…) or [\[live version\]](#…).
+    b = re.sub(r'\[(?:\\?\[)live version(?:\\?\])\]\(#[^)]*\)', ' LIVEVERSION ', b)
     return re.sub(r'\\([A-Za-z]+)', lambda m: '\\' + BOOK_TO_HANDOUT.get(m[1], m[1]), b)
 
 
@@ -306,7 +312,7 @@ def book_words(b, raw_used):
 
     b = re.sub(r'^\[\^([\w-]+)\]:[ \n]((?:.*\n?)(?:(?:[ ]{4}.*|)\n)*)', keep, b, flags=re.M)
     b = re.sub(r'\[\^([\w-]+)\]', lambda m: ' FOOT ' + footnotes.get(m[1], 'MISSING') + ' ENDFOOT ', b)
-    b = re.sub(r'^:::\{figure\}.*$|^:name:.*$|^:align:.*$|^:::$|^:label:.*$', '', b, flags=re.M)
+    b = re.sub(r'^:::\{figure\}.*$|^:name:.*$|^:align:.*$|^:class:.*$|^:::$|^:label:.*$', '', b, flags=re.M)
     b = re.sub(r'```\{math\}(.*?)```', lambda m: book_math(m[1], raw_used), b, flags=re.S)
     b = b.replace('```', '')
     b = re.sub(r'\{math\}`([^`]*)`', lambda m: book_math(m[1], raw_used), b)
