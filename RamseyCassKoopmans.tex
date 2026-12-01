@@ -30,7 +30,7 @@
 \handoutNameMake
 
 
-\citet{ramseySave}, followed much later by \citet{cass:growth} and \citet{koopmans:growth}, formulated the canonical model of optimal growth, presented here for an economy with exogenous ``labor-augmenting'' technological progress.\marginFootnote{For the facts the model is meant to explain, and the Solow model it builds on, see the undergraduate textbook of \citet{ashrafWeilGrowth}. Graduate textbook treatments are in \citet{blanchard&fischer:text}, chapter 2, \citet{barro&salaimartin:book}, chapter 2, and \citet{acemogluGrowth}, chapter 8. \hyperref[sec:RCK-notationCrosswalk]{Notation in Other Treatments} translates the symbols of \citet{romer:text} and \citet{acemogluGrowth} into this handout's.}
+\citet{ramseySave}, followed much later by \citet{cass:growth} and \citet{koopmans:growth}, formulated the canonical model of optimal growth, presented here for an economy with exogenous ``labor-augmenting'' technological progress.\marginFootnote{For the facts and the Solow model behind them, see \citet{ashrafWeilGrowth}; graduate treatments are \citet{blanchard&fischer:text}, chapter 2, \citet{barro&salaimartin:book}, chapter 2, and \citet{acemogluGrowth}, chapter 8.}
 
 \section{The Budget Constraint}
 
@@ -38,7 +38,7 @@ The economy has a perfectly competitive production sector that uses a constant-r
 \begin{equation}\begin{gathered}\begin{aligned}
                    \yLvl & =  \FFunc(\kLvl,\PtyLab \NLvl) = \kLvl^{\kapShare}(\PtyLab \NLvl)^{1-\kapShare}
 \end{aligned}\end{gathered}\end{equation}
-to produce output using capital and labor.  Under perfect competition firms must make zero profits in equilibrium, which means, by \href{https://intertemporal-choice.github.io/content/appendices/mathematical/mathfactslist/\#fact-eulerstheorem}{Euler's theorem}, that\marginFootnote{An important insight here is that all of output is absorbed by payments to labor and to capital; there is nothing left over (say, to fund corporate research to invent new technologies to augment productivity). \href{https://intertemporal-choice.github.io/content/growth/endogenous/}{What Endogenous Growth Requires} starts from this point.}
+to produce output using capital and labor.  Under perfect competition firms must make zero profits in equilibrium, which means, by \href{https://intertemporal-choice.github.io/content/appendices/mathematical/mathfactslist/\#fact-eulerstheorem}{Euler's theorem}, that\marginFootnote{All of output goes to labor and capital; nothing is left to pay for research that raises productivity. \href{https://intertemporal-choice.github.io/content/growth/endogenous/}{What Endogenous Growth Requires} starts here.}
 \begin{equation}
   \yLvl = \FFunc_{\kLvl}\kLvl + \FFunc_{\NLvl}\NLvl , \qquad \FFunc_{\kLvl} \equiv \partial\yLvl/\partial\kLvl , \quad \FFunc_{\NLvl} \equiv \partial\yLvl/\partial\NLvl . \label{eq:RCK-outputExhausted}
 \end{equation}
@@ -46,9 +46,7 @@ Labor supply is inelastic, so labor hours are the population, $\NLvl$, which inc
 \begin{equation}\begin{gathered}\begin{aligned}
   \dot{\NLvl}/\NLvl & =  \PopnGroRte ,
 \end{aligned}\end{gathered}\end{equation}
-and $\PtyLab$ is an index of labor productivity that grows at rate\marginFootnote{This is ``labor-augmenting'' (Harrod-neutral) productivity growth: $\PtyLab$ multiplies labor, $\FFunc(\kLvl,\PtyLab \NLvl)$.
-The alternative is productivity $\PtyAgg$ that multiplies total output, $\PtyAgg \FFunc(\kLvl,\NLvl)$ (``Hicks-neutral'').
-With any production function other than Cobb-Douglas, a steady state with constant growth rates requires progress to be labor-augmenting \citep{uzawaNeutral}.}
+and $\PtyLab$ is an index of labor productivity that grows at rate\marginFootnote{Labor-augmenting (Harrod-neutral): $\PtyLab$ multiplies labor, $\FFunc(\kLvl,\PtyLab \NLvl)$. Unless production is Cobb-Douglas, only this kind of progress allows a steady state \citep{uzawaNeutral}.}
 \begin{equation}\begin{gathered}\begin{aligned}
   \dot{\PtyLab }/\PtyLab  & =  \PtyGroRte.
 \end{aligned}\end{gathered}\end{equation}
@@ -79,7 +77,7 @@ A first candidate for the best steady state is the one with the highest $\cNrm$.
 \begin{equation*}
   \frac{d\cNrm}{d\kNrm} = \fFunc^{\prime}(\kNrm) - (\PtyGroRte +\PopnGroRte+\deprRte) = 0 ,
 \end{equation*}
-and since $d^{2}\cNrm/d\kNrm^{2} = \fFunc^{\prime\prime}(\kNrm) < 0$, this is a maximum. The capital stock that satisfies it, $\GoldRule{\kNrm}$, obeys the ``golden rule'' of \citet{phelps:golden}:\marginFootnote{Phelps called it the ``golden rule'' on the grounds that every generation does unto its successors what it would want its ancestors to have done unto it. You might worry that the argument doesn't make sense, because what is really being equalized across generations is consumption per efficiency unit of labor, and no extant texts of the Christian New Testament quote Jesus as having said ``do unto your successor efficiency units as you, an efficiency unit, would like your ancestral efficiency units to have done unto you.'' Keep reading.}
+and since $d^{2}\cNrm/d\kNrm^{2} = \fFunc^{\prime\prime}(\kNrm) < 0$, this is a maximum. The capital stock that satisfies it, $\GoldRule{\kNrm}$, obeys the ``golden rule'' of \citet{phelps:golden}:\marginFootnote{Phelps's reason: every generation does unto its successors what it would want its ancestors to have done unto it. But what is equalized is consumption per efficiency unit, and the Gospels never have Jesus say ``do unto your successor efficiency units as you, an efficiency unit, would like your ancestral efficiency units to have done unto you.'' Keep reading.}
 \begin{equation}
   \fFunc^{\prime}(\GoldRule{\kNrm}) = \PtyGroRte +\PopnGroRte+\deprRte . \label{eq:RCK-goldenRule}
 \end{equation}
@@ -91,7 +89,7 @@ One more unit of $\kNrm$ adds $\fFunc^{\prime}(\kNrm)$ to output, but holding it
 \section{The Social Planner's Problem}
 
 Now suppose a social planner maximizes the discounted
-sum of CRRA utility from per capita consumption, with time preference rate $\discRte$:\marginFootnote{This objective counts each date's per capita utility once, as \citet{blanchard&fischer:text} do. \citet{romer:text} weights it by the size of the population, which replaces $\discRte$ with $\discRte-\PopnGroRte$ below, and takes $\PopnGroRte$ out of the steady-state condition.}
+sum of CRRA utility from per capita consumption, with time preference rate $\discRte$:\marginFootnote{Each date's per capita utility counts once, as in \citet{blanchard&fischer:text}; \citet{romer:text} weights it by population, which replaces $\discRte$ with $\discRte-\PopnGroRte$.}
 \begin{equation}
   \max \int_{0}^{\infty} \left(\frac{(\cLvl/\NLvl)^{1-\CRRA}}{1-\CRRA}\right) e^{-\discRte  t}\,dt . \label{eq:RCK-maxprob}
 \end{equation}
@@ -125,12 +123,12 @@ subject to
 \begin{equation}
   \dot{\kNrm} = \kNrm^{\kapShare}-\cNrm-(\PopnGroRte+\PtyGroRte+\deprRte)\kNrm,
 \end{equation}
-whose current-value Hamiltonian is\marginFootnote{If the Hamiltonian is new to you, Peter Thompson's \href{https://www.andrew.cmu.edu/course/88-737/optimal_control/optimal_control.pdf}{lecture notes on optimal control} derive the method from the economics of a firm's capital problem, and later work through this model. Wikipedia's \href{https://en.wikipedia.org/wiki/Hamiltonian_(control_theory)\#Example:_Ramsey\%E2\%80\%93Cass\%E2\%80\%93Koopmans_model}{worked example of the RCK model} uses the present-value Hamiltonian instead, whose costate is this one discounted to date zero.}
+whose current-value Hamiltonian is\marginFootnote{New to the Hamiltonian? Peter Thompson's \href{https://www.andrew.cmu.edu/course/88-737/optimal_control/optimal_control.pdf}{lecture notes on optimal control} derive it and work through this model. \citet{acemogluGrowth}, chapter 7, proves the maximum principle; \href{https://intertemporal-choice.github.io/content/appendices/mathematical/hamiltonianvsdiscrete/}{Ramsey Growth in Discrete and Continuous Time} relates its conditions to the Bellman approach.}
 \begin{equation}
   \Ham(\kNrm,\cNrm,\vk) = \uFunc(\cNrm) + (\kNrm^{\kapShare} - \cNrm - (\PopnGroRte+\PtyGroRte+\deprRte)\kNrm)\vk.
 \end{equation}
 
-The maximum principle gives the conditions that an optimal path satisfies.\marginFootnote{\citet{acemogluGrowth}, chapter 7, states and proves the maximum principle, including its transversality condition.} Here $\kNrm$ is the state variable, $\cNrm$ the control, $\vk$ the costate (the shadow value of capital, in units of utility), and $\discRte-(1-\CRRA)\PtyGroRte$ the rate at which the objective discounts. The conditions are:
+The maximum principle gives the conditions that an optimal path satisfies. Here $\kNrm$ is the state variable, $\cNrm$ the control, $\vk$ the costate (the shadow value of capital, in units of utility), and $\discRte-(1-\CRRA)\PtyGroRte$ the rate at which the objective discounts. The conditions are:
 \begin{itemize}
 \item optimization: the control maximizes the Hamiltonian at each date, $\partial\Ham/\partial\cNrm = 0$;
 \item the costate equation: $\dot{\vk} = (\discRte-(1-\CRRA)\PtyGroRte)\vk - \partial\Ham/\partial\kNrm$;
@@ -149,7 +147,7 @@ which can be differentiated with respect to time to obtain
   -\CRRA \cNrm^{-\CRRA-1}\dot{\cNrm} = \dot{\vk} . \label{eq:RCK-margUtilDot}
 \end{equation}
 
-The \href{https://intertemporal-choice.github.io/content/appendices/mathematical/hamiltonianvsdiscrete/\#eq-lamgrow}{current-value Hamiltonian optimization condition} for capital, the costate equation, requires:\marginFootnote{In the book's mathematical appendices, \href{https://intertemporal-choice.github.io/content/appendices/mathematical/hamiltonianvsdiscrete/}{Ramsey Growth in Discrete and Continuous Time} derives the Hamiltonian's conditions for a version of this model without productivity growth and shows how each relates to the discrete-time Bellman approach.}
+The \href{https://intertemporal-choice.github.io/content/appendices/mathematical/hamiltonianvsdiscrete/\#eq-lamgrow}{current-value Hamiltonian optimization condition} for capital, the costate equation, requires:
 \begin{equation}\begin{gathered}\begin{aligned}
   \dot{\vk} & =  (\discRte-(1-\CRRA)\PtyGroRte)\vk - \partial \Ham/\partial \kNrm  \\
                 & =  (\discRte-(1-\CRRA)\PtyGroRte)\vk - \vk (\fFunc^{\prime}(\kNrm) - (\PopnGroRte+\PtyGroRte+\deprRte))  \\
@@ -179,7 +177,7 @@ $\dot{\cNrm}/\cNrm = 0$ implies that at the steady-state value of $\Steady{\kNrm
   \fFunc^{\prime}(\Steady{\kNrm}) = \discRte +\PopnGroRte+\deprRte+\CRRA \PtyGroRte . \label{eq:RCK-modGoldenRule}
 \end{equation}
 
-This is what \citet{cassTurnpike} named the ``modified golden rule.'' Comparing it with the \hyperref[eq:RCK-goldenRule]{golden rule}, $\fFunc^{\prime}(\Steady{\kNrm}) - \fFunc^{\prime}(\GoldRule{\kNrm}) = \discRte - (1-\CRRA)\PtyGroRte$, so $\Steady{\kNrm} < \GoldRule{\kNrm}$ exactly when $\discRte > (1-\CRRA)\PtyGroRte$: the assumption that keeps the planner's objective finite also rules out accumulating more capital than the golden rule.\marginFootnote{``Keep reading'' might have given you hope that optimizing consumption per person, rather than per efficiency unit, would fix the ``golden-rule-per-efficiency-unit'' problem. Nope. The trouble is that we study only ``balanced growth'' equilibria, in which labor productivity grows at a constant rate forever. Suppose instead that AI brings a century of amazing technological progress, after which everything that conduces to growth \emph{has} been discovered and $\PtyLab$ stops growing. The generations born a century from now and later will be enormously richer than we are, which would justify massive consumption now. Just sayin'.}
+This is what \citet{cassTurnpike} named the ``modified golden rule.'' Comparing it with the \hyperref[eq:RCK-goldenRule]{golden rule}, $\fFunc^{\prime}(\Steady{\kNrm}) - \fFunc^{\prime}(\GoldRule{\kNrm}) = \discRte - (1-\CRRA)\PtyGroRte$, so $\Steady{\kNrm} < \GoldRule{\kNrm}$ exactly when $\discRte > (1-\CRRA)\PtyGroRte$: the assumption that keeps the planner's objective finite also rules out accumulating more capital than the golden rule.\marginFootnote{Maximizing per person instead of per efficiency unit doesn't help. The trouble is balanced growth itself, which assumes productivity grows forever. If AI brought a century of rapid progress and then $\PtyLab$ stopped growing, the (relative) opulence of the post-transition generations after it would justify consuming much more now. Just sayin'. Unless utility has habit formation, so that generations used to opulence get little extra satisfaction from it.}
 
 Using $\fFunc^{\prime}(\kNrm) = \kapShare \kNrm^{\kapShare-1}$, the modified golden rule gives an analytical formula for the steady state:
 \begin{equation}\begin{gathered}\begin{aligned}
@@ -218,7 +216,7 @@ Only in the regions where it moves up and to the right, or down and to the left,
 
 \section{Transition}
 
-The two differential equations and $\kNrm_{0}$ don't pin down $\cNrm_{0}$: every starting $\cNrm_{0}$ traces a path. Together with the requirement that capital stay positive, the transversality condition picks one:\marginFootnote{The transversality condition is an optimality condition, not the intertemporal budget constraint. The requirement that capital stay positive, $\kNrm > 0$, rules out ending with negative wealth in present value; the transversality condition rules out ending with positive wealth in present value, capital that is never consumed. Together they make the intertemporal budget constraint hold with equality. \href{https://intertemporal-choice.github.io/content/appendices/mathematical/hamiltonianvsdiscrete/}{Ramsey Growth in Discrete and Continuous Time} shows that the condition sets the present value of capital in the far future to zero, in discrete and in continuous time.}
+The two differential equations and $\kNrm_{0}$ don't pin down $\cNrm_{0}$: every starting $\cNrm_{0}$ traces a path. Together with the requirement that capital stay positive, the transversality condition picks one:\marginFootnote{Not the budget constraint: $\kNrm > 0$ rules out ending with negative wealth in present value, the transversality condition rules out ending with positive wealth, and together they make the budget constraint bind. \href{https://intertemporal-choice.github.io/content/appendices/mathematical/hamiltonianvsdiscrete/}{Ramsey Growth in Discrete and Continuous Time} shows this in both settings.}
 \begin{equation}\begin{gathered}\begin{aligned}
   \lim_{t \rightarrow \infty} e^{-\int_{0}^{t} (\rfree_{\tau} -\PopnGroRte -\PtyGroRte)\,d\tau }\kNrm_{t} & =  0. \label{eq:tvc}
 \end{aligned}\end{gathered}\end{equation}
