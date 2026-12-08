@@ -3,6 +3,246 @@
 Versioning: SemVer on `notation.yml`'s `meta.version`. MAJOR = change to an
 existing rendering or meaning; MINOR = additions; PATCH = gloss/typo fixes.
 
+## v15.5.0 — 2026-12-02
+
+MINOR: new macros and rows for taxes and for Lucas (1988)'s broad capital; no existing macro prints differently.
+- **The tax rate is `\taxRte` = τ** (new row tax-rate), lower case because τ is. The shortcuts' `\TaxRte` and `\tax`
+  become retired aliases of it; all print as before.
+- **`\taxFree` = `\cancel{\taxRte}`** (new row tax-free-share), the after-tax share 1 − τ, lower case like `\taxRte`;
+  it prints as before. The registry has no `\TaxFree`; the course's and texmf-local's move to `\taxFree` in their own
+  sessions.
+- **`econark-notation.sty` now loads `cancel`** (`\RequirePackage{cancel}`), since `\taxFree` is the first row whose
+  expansion needs a package beyond amsmath and amssymb; `gen/gen_latex.py` adds a package only when a row uses its
+  command.
+- **The lump-sum tax is a sans-serif pair:** `\TaxLump` = 𝖳, the total (row lump-sum-tax, revised), and `\taxLump` =
+  𝗍, per capita (new row lump-sum-tax-per-capita), like 𝖱/𝗋 and 𝖶/𝗐. Not bold (the government's quantities stay
+  capitals). Sans-serif keeps them apart from the period's t and T, so the row's scope note about `\prdT` goes.
+- **`\TaxLvl` and `\TaxLev` are retired names that still print plain T** (rows lump-sum-tax-retired-name-lvl and
+  lump-sum-tax-retired-name). They are not redirected to `\TaxLump`, since each use needs the choice of case; the book
+  and the questions move them one by one. Removing them is a MAJOR.
+- The owner, in the cc:course-choice session (as relayed by it), 2026-12-02 12:19:03 EST: "Let's just change \TaxLvl to \Tax so we don't break convention" (`\Tax` was
+  taken: τ in the course-local block); 12:25:49 EST: "since \tau is a lower case variable, I think its macro should be \taxRte not \TaxRte.  And I like your suggestion of creating \TaxLump, but think it should be paired with a lower-case \taxLump for the normalized version, which raises the awkward question of what letter to use that has upper and lower-case manifiestations and is visually distinct from the regular roman t (which is reserved for time).  Propose a variant, probably not typewriter, to use for taxes that is visually distinct from the mathroman t we use for time now."; 12:28:09 EST: "Sans-serif", over Fraktur; 12:29:08 EST:
+  "\TaxFree should also become \taxFree".
+- **Lucas (1988)'s broad capital:** `\kBroad` = `\widehat{\kLvl}` (𝒌̂, new row broad-capital), physical and human
+  capital per worker together, k^α 𝗁^{1−α}, and `\PtyBroad` = `\widehat{\PtyAgg}` (𝖠̂, new row productivity-broad),
+  𝖠 l^{1−α}, so that y = 𝖠̂𝒌̂, Rebelo's 𝖠𝒌 form. Both are built on their base macros, so a change to `\kLvl` or
+  `\PtyAgg` carries through. The wide hat is new to the registry and means only this; the plain hat keeps the
+  target and, scoped, the estimate.
+- **`\kLvl` = 𝒌 gets a row** (new row capital-level), printing as econark-shortcuts.sty already defines it, since
+  `\kBroad` is built on it and every macro a row's expansion uses is itself a row.
+- The owner, in the cc_LucasGrowth session (as relayed by it), 2026-12-02 14:47:09 EST: "Sorry, it shouldn't be $\hat{\kappa}$ it should be $\hat{\kLvl}$"; 15:12:12 EST: "let's use bold italic k, rather than the various other candidates we have considered -- you should use whatever macros the RebeloAK handout uses"; 15:23:27 EST:
+  "\kLvl is now used for two different things in the LucasGrowth handout; that's forbidden.  Maybe we need to use $\hat{\kLvl}$?"; 15:37:42 EST: "What about a wide hat?  Does KaTeX handle that, and MyST?  Because "wide" and "broad" are nearly synonyms ..."; 15:41:43 EST: "OK, I accept your recommendations for adding two registry rows defining \kBroad and \PtyBroad, but want to use the widehat accent for both of them.  Will these be defined recursively, e.g., \newcommand{\PtyBroad}{\widehat{\PtyAgg}}?  Are there good reasons NOT to do that?  (If we do it, then I can globally change the letter A to the letter Z for aggregate productivity with complete consistency across the book just by changing \PtyAgg in one place."
+- Adopted in the econ-ark-tools session: the owner, in the econ-ark-tools session, typed before 16:32:57 EST, answering whether to commit, push and
+  merge v15.5.0 (the tax rows and Lucas's broad capital): "yes".
+
+## v15.4.0 — 2026-12-02
+
+MINOR: additions and two renames that keep the old names; nothing prints differently.
+- **Plain aggregates** `\CNrm` C, `\KNrm` K, `\HNrm` H, `\YNrm` Y and `\LNrm` L get rows, each printing as
+  econark-shortcuts.sty already defines it: italic, the level divided by its normalizer or a quantity nothing
+  normalizes; before normalization the bold level (`\CLvl` 𝑪 …), rule B. A capital stands only where the individual's
+  version shares the page (the course's growth-dsge-one-notation).
+- **BlanchardFiniteHorizon** (corrects v15.3.0's line on it): nothing is bold, since its population is one and nothing
+  grows; its capital is `\kNrm`, as in RamseyCassKoopmans; its aggregates C and H stay plain, beside the individual's
+  c(s,t) and h(s,t). The owner, in the cc:course-choice session (as relayed by it), 2026-11-30 21:23:35 EST: "I'm
+  confused by why you're confused.  Does the Blanchard model involve normalization?  The convention is that
+  normalized variables are italic and the pre-normalization version is boldface."; 21:24:15 EST: "I want BFH's
+  notation to be interchangeable with that of RCK -- I thought I said that before?"
+- **Output and labor:** a raw Y that means output is `\YNrm`, a raw L that means labor `\LNrm`. The owner, in the
+  cc:course-choice session (as relayed by it), 2026-11-30 22:50:07 EST: "Wherever you find output as raw Y, you
+  should at a minimum replace it with \YNrm; similarly for raw L, as \LNrm".
+- **No Lev names:** `\TaxLev` → `\TaxLvl` (row lump-sum-tax; still prints T, plain, like `\mBalLvl`), and the
+  shortcuts' `\riskyELev` → `\riskyELvl` (still bold r; no row). The old names stay as retired aliases, `\TaxLev` with
+  its own row, so documents that write them compile; removing them is a MAJOR. The owner, in the cc:course-choice
+  session (as relayed by it), 2026-12-01 22:51:17 EST: "course-local registry should not use Lev but Lvl.  You
+  understand me?"; 22:56:44 EST: "yes, and the registry's seven Lev names too". Of the seven, the registry defined
+  only these two; `\MLev`, `\SLev`, `\ptyLev`, `\PtyLev` and `\lPtyLev` appear only in notes, which stay as history.
+- **Rule A narrowed in the course's Growth and DSGE parts** (a new convention in `terminology.yml`): quantities are
+  lower case, bold for a level and plain once normalized, and a capital stands only for an aggregate on a page that
+  also has the individual's version; the government's X, T, D stay capitals. Scope: the Growth and DSGE parts and
+  Aiyagari, with their handouts and questions; OLGModel, SocSecAndKAccum and GenAcctsAndGov are left out until
+  reassessed; elsewhere rule A stands. The owner, in the cc:course-choice session (as relayed by it), 2026-11-28
+  14:37:21 EST: "yes to all four, and extend to relevant questions and other handouts"; 14:45:16 EST: "Leave out
+  OLGModel, SocSecAndKAccum, and GenAcctsAndGov for now, but make a todo to reassess them once the Growth and DSGE
+  fixes are in."; 15:05:51 EST: "yes fix all eight, and keep X, T, D".
+- Adopted in the econ-ark-tools session: the owner, in the econ-ark-tools session, typed before 11:18:02 EST, answering whether to commit, push and
+  merge v15.4.0 and whether rule A should carry the growth narrowing: "yes to both". The scope of rule A's narrowing is his ruling's own.
+
+## v15.3.0 — 2026-11-30
+
+MINOR: additions only; nothing that already exists prints differently. From the course's BlanchardFiniteHorizon
+handout and chapter, whose session proposed rows for the objects it writes that had none.
+- **Eleven rows**, each printing as econark-shortcuts.sty already defined it: `\diePrb` 𝖽 (death rate), `\rfree` 𝗋
+  (interest rate), `\deprRte` δ (depreciation rate), `\PDV` ℙ (present value), `\vFunc` and `\VFunc` (upright v and
+  V, the value function), `\wage` 𝗐 and `\Wage` 𝖶 (the wage, a consumer's and aggregate), and `\cNrm` c, `\mNrm` m,
+  `\kNrm` k (consumption, market resources, capital: italic numbers). `\vFunc` was added beside `\VFunc` by the
+  econ-ark-tools session.
+- **No rows for italic C, K, H** in this release. The owner, in the econ-ark-tools session, typed before 21:15:32 EST: "I
+  want to abide by existing standards -- BFH should look typographically just like RCK or ther other growth
+  handouts". (Corrected in v15.4.0: this line went on to say the chapter takes the bold `\CLvl`, `\KLvl`, `\HLvl`
+  "as RamseyCassKoopmans writes its aggregates". That rested on an out-of-date copy of the book; RamseyCassKoopmans
+  writes bold lower-case levels and plain normalized values, and the owner's ruling is in v15.4.0: nothing in
+  BlanchardFiniteHorizon is bold.)
+- **Retired names are recorded** (a rule in the README's schema section): when a document stops writing a name of its
+  own and writes the registry's macro instead, the name goes into that row's `aliases`, with where it was written and
+  when it was retired. Recorded now: `\pDies` (death-rate) and `\Alive` (survival-prob, still defined in
+  econark-shortcuts.sty, where `\LivPrb` is defined through it).
+- **survival-prob's gloss** adds the continuous-time use, ℒ_t^τ, the probability of surviving from t to τ.
+- The owner, in the cc_BlanchardFiniteHorizon session (as relayed by cc:course-choice, which checked it against that
+  transcript), 2026-11-30: 20:53:23 EST "Instead of having a crosswalk, you should see whether there are objects in
+  the handout and chapter that already have references in the registry, and when such references exist you should
+  substitute their macros for whatever BFH is using now."; 20:54:12 EST "If there isn't already a registry entry, you
+  are permitted to suggest one."; 20:55:58 EST "When you retire a handout-specific macro and substitute a registry
+  macro, do you keep a record somehow of the name of the retired macros that have been merged into the canonical one
+  (like, even in the form of a comment)?  If not, you should make a global rule in the econ-ark-tools repo to do
+  that." Adopted here: the owner, in the econ-ark-tools session, answering a menu before 21:15:01 EST: "Push and merge
+  (Recommended)".
+
+## v15.2.0 — 2026-11-30
+
+MINOR: rule C (shape) stated strictly, as a new convention in `terminology.yml` and in the
+`function-vs-quantity-convention` row's gloss. Nothing prints differently.
+- **The rule:** the shape follows what the object is in the model, never how a page happens to write it. A function
+  of the state is upright (or takes its letter's listed exception) and is written with its argument or (·); a
+  number is italic. A function written without its argument is fixed by writing the argument, never by switching
+  to a number's macro. A number's macro (`\vNrm`, `\vLvl`, `\VNrm`, `\VLvl`) is only for a value at a point, and
+  the page says what it is the value of. When unsure, ask the owner; never guess toward italic.
+- **The carve-out narrowed to Greek.** The row's sentence "A letter that names ONLY a function needs no upright form
+  (the gap g, Greek functions)" now says a Latin letter naming a function is upright even when it names nothing
+  else; a Greek one prints bold (rule C's exception: `\MPCFunc`, `\chiFunc`). Its Latin example, the gap g, left the
+  registry in v5.0.0, and the owner's words name no Latin exception ("functions are upright Roman letters").
+- **Why:** a critique of the course's BlanchardFiniteHorizon chapter, which writes its value function without an
+  argument (`\VFunc_{t} = max{…}`), proposed the italic number `\VNrm_{t}`, and it was taken. The owner, in the
+  cc:course-choice session (as relayed by it, from ccarroll), 2026-11-30 11:13:23 EST: "S3: Our universal
+  notational convention is that functions are upright Roman letters, and quantities are italic.  Your change makes
+  the value function render as a scalar quantity instead of a function.  Wherever that notational convention is
+  set, reinforce the strictness with which we want to implement it, so this kind of mistake will be less likely in
+  the future." Adopted here: the owner, in the econ-ark-tools session, typed before 12:09:30 EST, answering whether to
+  commit, push and merge v15.2.0: "yes".
+
+## v15.1.2 — 2026-11-30
+
+PATCH: one gloss corrected. Nothing prints differently.
+- **`\balGroEndog`, 𝗀.** Its gloss tied 𝗀 < 𝗋 to finite human wealth alone ("the perfect-foresight chapter's
+  finite-human-wealth form"). The Rebelo 𝖠𝒌 model has no labor income, so no human wealth; there 𝗀 < 𝗋, with
+  𝗀 = ϱ⁻¹(𝗋 − ϑ), is the return impatience condition (RIC), as the RebeloAK chapter names it. Where there is labor
+  income, 𝗀 < 𝗋 is also the finite-human-wealth condition, which is why 𝗀 prints as `\PermGroRte` does. Found in
+  the RebeloAK handout's revival (item A4 of its critique). The owner, in the cc:course-choice session (as relayed
+  by it, from ccarroll), 2026-11-30 10:36:31 EST: "A4. good". The row's 2026-11-18 ruling stays as it is.
+
+## v15.1.1 — 2026-11-28
+
+PATCH: one gloss corrected. Nothing prints differently.
+- **`\DiscFacMaxGICTBS`, β̄_TBS.** Its gloss said "below it the model has a solution", as if the bound were a
+  condition for a solution. It is not: given the RIC, the employed consumer's consumption function exists where
+  the GIC-TBS fails (β ≥ β̄_TBS), because G̊ < R there, so human wealth is finite even if income grew by G̊
+  forever (TractableBufferStock's appendix, "The Δc^e = 0 Locus Exists Under the Weaker GIC-TBS"). The GIC-TBS
+  is the condition for the Δc^e = 0 locus to exist and slope upward, and the gloss now says that. The owner, in
+  the cc:course-choice session (as relayed by it), 2026-11-22 21:02:57 EST, choosing from a menu: "Fix the
+  gloss; keep the label (Recommended)". The label, TractableBufferStock's `eq:GICExistsSoln`, keeps its name.
+  As for capital-share's gloss in v14.2.0, the gloss says when it changed and the row's 2026-11-18 ruling stays.
+
+## v15.1.0 — 2026-11-28
+
+MINOR: the end-of-period macros take the stage notation's names, ending in Cntn. Nothing prints differently and
+nothing is removed: the old names stay as retired aliases.
+- **`\hNrmCntn`** (h_≻) is end-of-period human wealth's macro; `\hNrmEnd` is a retired alias.
+- **`\vCntn`** (v_≻), the shortcuts' name already, is the end-of-period value function's macro; `\vEndFunc` is a
+  retired alias.
+- **New rows:** `\cCntn` (c_≻), the consumed function; `\CCntn` (C_≻) and `\VCntn` (V_≻), the capitals.
+  `\cEndFunc` and `\CEndFunc` stay in `econark-shortcuts.sty` as retired aliases. No shared file defined
+  `\VEndFunc`, so it has no alias.
+- The …Cntn macros are unbraced, as `\vCntn` always was: `\cCntn^{a}` stacks the superscript over the mark, and a
+  period index is written out, `\cFunc_{\cntn,t}`. The retired aliases are braced, so an older `\cEndFunc_{t}`
+  still compiles. They go once no maintained document writes them (SolvingMicroDSOPs still does).
+
+The owner, in the cc_econ-ark-tools session on ccarroll (as relayed), 15:25:07 EST: "we should retire \vEndFunc and
+\CEndFunc and \VEndFunc and \cEndFunc in favor of \vCntn and \CCntn and \VCntn and \cCntn"; in this session,
+19:15:36 EST, giving this session the work; 19:21:20 EST, choosing "Keep as aliases", "Rename to \hNrmCntn" and
+"Push and merge on green".
+
+## v15.0.0 — 2026-11-28
+
+MAJOR: four existing prints change. End-of-period objects carry the subscript ≻ (`\succ`, the shortcuts'
+continuation mark `\cntn`) instead of Fraktur:
+- **`\hNrmEnd`**, end-of-period human wealth: h_≻ (was 𝔥).
+- **`\vEndFunc`**, the end-of-period value function: v_≻ (was 𝔳), the print of the shortcuts' `\vCntn`.
+- **`\cEndFunc`**, the consumed function, and its capital **`\CEndFunc`** (shortcuts only): c_≻ and C_≻ (were 𝔠
+  and ℭ).
+- `\vMultUnemp` (𝔳) loses its scope: 𝔳 no longer prints `\vEndFunc`.
+
+The owner, in this session, 2026-11-27 21:15:06 EST: "Let's use $\hNrm_{>}$ for \hNrmEnd, except I want you to
+use the curly version of $>$ which has a different meaning than raw $>$ (can't remember its name)."; 2026-11-28
+14:57:11 EST: "all three, push and merge". The rule is in terminology.yml.
+
+With a period index, the period joins the subscript last, by the time-index rule of 2026-10-22: h_{≻,t}, written
+`\hNrm_{\succ,t}`. The macros are braced, so a document's older `\hNrmEnd_{t}` or `\cEndFunc_{t}` still compiles,
+printing the mark with t after it, until it is rewritten. Documents that write these: the book's PerfForesightCRRA
+page (`\hNrmEnd`, 3 of 5 uses with t) and UncertaintyRiskAversionAndPrudence page (`\vEndFunc`, 6), and
+BufferStockTheory's solution-method appendix (`\cEndFunc`, 14, with t).
+
+## v14.5.0 — 2026-11-25
+
+MINOR: one addition; nothing prints differently.
+- **`\Rnd` = tilde, random,** now a registry row: an object that includes its shock, written with its deterministic
+  counterpart's macro inside (`\Rnd{\PermGroFac}` = 𝖦̃). `econark-shortcuts.sty` already defined it (`\tilde`), and
+  the row prints the same. The owner, in this session, 14:11:17 EST, choosing from a menu: "Random keeps ~
+  (Recommended)", after his request in the BufferStockTheory-Latest session (as relayed), 13:52:04 EST: "\Rnd is
+  something that should go to the upstream registry". No scope, so under accent-locality a document that also
+  writes the tilde for an object of its own gives that object another mark. BufferStockTheory does this for
+  Harmenberg's measure and its log balanced-growth point.
+
+## v14.4.0 — 2026-11-21
+
+MINOR: one addition, and a note corrected.
+- **`\age` = upright s,** age: periods since birth. An exception to rule C (a number, so italic), at the owner's
+  request in the cc_TractableBufferStock session (as relayed), 13:26:23 EST: "Seek an appropriate upright
+  (nonitalic) letter for age that not already being used for something else", and 13:53:02 EST: "yes, request the
+  \age row". The exception is recorded beside X-B4 in terminology.yml. `\age` was italic z in texmf-local's
+  handout shortcuts, whose `\providecommand` defers to this row; no document on jhu-dell writes it.
+- The lump-sum tax's scope note: BlanchardFiniteHorizon writes no terminal T, so it is inside the scope.
+
+## v14.3.0 — 2026-11-18
+
+MINOR: additions, and two notes corrected. Thirty-four rows: TractableBufferStock's own objects, the end-of-period
+value function `\vEndFunc` and the PIH MPC `\PIHMPC`. The owner, in the cc:course-choice session (as relayed
+by it), 23:03:12 EST: "I accept all of your recommendations", whose item 18 is this batch.
+- **The h-fixed ring family,** `\WGroFachFix` G̊, `\WGroRtehFix` g̊, `\GPFachFix` Þ_G̊, `\GPRtehFix` þ_g̊,
+  `\FHWChFix`, `\GIChFix`, `\DiscFacMaxGIChFix`: scoped away from the survival ring (accent-locality).
+- **The employment labels** `\EmpLbl` (e) and `\UnempLbl` (u), upright by rule C, and `\aNrmE`, `\bNrmE`,
+  `\cNrmE`, `\cNrmU`, `\mNrmE`, `\mNrmU`, `\vNrmE`, `\MPCE`.
+- **Targets** `\cTrgNrm` ĉ, `\bTrgNrm` b̂, `\vTrgNrm` v̂.
+- **Conditions and bounds on β:** `\FHWCWGro`, `\GICWGro`, `\DiscFacMaxRIC`, `\DiscFacMaxGICTBS`,
+  `\DiscFacMaxGICWGro`, `\DiscFacMaxGICWhenFHWCTBSHolds`. No bare `\FHWC` or `\GIC`: BufferStockTheory defines
+  both itself with `\newcommand`.
+- **The model's letters:** `\prudEx` 𝔭, `\cGap` ∇ (scoped from `\DiscFacSprd`), `\cLocusSlope` 𝔷,
+  `\WGroShortfall` 𝔞, `\vMultUnemp` 𝔳 (scoped from `\vEndFunc`).
+- **Siblings:** `\uPPP` u‴, `\vEndFunc` 𝔳, `\PIHMPC` ϰ (scoped from `\kapRent`).
+- Notes: `\UpdatePrb`'s says TractableBufferStock writes Π (`\straight`) in its page and handout; the
+  precautionary-saving row's alias gives `\psavFunc` as `\cancel{\cFunc}`.
+- Not yet: `\straight`, `\GPRteAdj` and `\psavFunc`, which wait on the owner.
+
+## v14.2.0 — 2026-11-18
+
+MINOR: additions, and two notes clarified. Rows for the course's growth module. The owner, in the
+cc:course-choice session (as relayed by it), 07:12:05 EST: "I want you to consult with jd_econ-ark-tools to add
+any new notation you need to the global registry".
+- **`\Knwl` = 𝒦,** the aggregate stock of knowledge (Romer 1986); 07:04:39 EST: "use the 𝒦 for it".
+- **`\BalGroEndog` = 𝖦 and `\balGroEndog` = 𝗀,** the endogenous growth factor and rate, replacing γ
+  (07:06:24 EST: "one of the variants of G/g we are already using"). They print as `\PermGroFac` and
+  `\PermGroRte` on purpose (𝗀 < 𝗋 is the finite-human-wealth form), so they are scoped to documents that
+  write neither (letter-locality).
+- **`\hCap` = 𝗁 and `\hCapAvg` = 𝗁_a,** human capital per worker and its economy-wide average (Lucas 1988).
+- **`\extElas` = η,** the elasticity of a firm's output with respect to an aggregate stock it takes as given.
+- **`\hCapProd` = φ,** the productivity of study time, scoped to documents that write no `\eprem` (φ).
+- **`\labShare` = ν,** labor's Cobb-Douglas exponent (its share only when α + ν = 1).
+- **`\rfreeEff` = 𝗋̊, `\discRteEff` = ϑ̊, `\PDVEff` = ℙ̊,** Blanchard's survival-inclusive rates (𝗋 + 𝖽,
+  ϑ + 𝖽) and the present value at 𝗋̊.
+- **`\SLvl` = 𝑺,** aggregate saving, 𝒀 − 𝑪: a row for the existing generic macro; its rate is 𝗌 (`\savRte`).
+- Glosses: `\kapShare`'s is capital's Cobb-Douglas exponent (its share only under constant returns); the
+  `mpc-min` row's note on `\kap` now says the powerlaw pages' `\kap` is not the shared `\kap` (k); the
+  `\VFuncCts` row's note says the book wrote the object as a raw 𝒱 until the book session converted it.
+
 ## v14.1.0 — 2026-11-17
 
 MINOR: additions only. Seven rows for objects the course defined itself. The owner, in the

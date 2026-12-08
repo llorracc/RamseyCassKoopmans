@@ -2,7 +2,7 @@
 % @resources/notation/notation.yml, the single source of notation for the papers).
 % Explicit definitions only (no factory/\@for loops); Lvl/Nrm/Func for a-z and A-Z are inline.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{econark-shortcuts}[2026/11/17 v14.1.0 Econ-ARK shared notation]
+\ProvidesPackage{econark-shortcuts}[2026/12/02 v15.5.0 Econ-ARK shared notation]
 % What the macros below need (2026-10-22). eucal is loaded only if no package has defined
 % \mathscr already, so a class that loads it with its own options is not disturbed.
 \RequirePackage{amsmath,amssymb,cancel,graphicx}
@@ -176,7 +176,7 @@
 \ARKcommand{\RLvl}{\boldsymbol{R}}
 \ARKcommand{\RNrm}{R}
 \ARKcommand{\RFunc}{\mathrm{R}}
-\ARKcommand{\SLvl}{\boldsymbol{S}}
+\ARKcommand{\SLvl}{\boldsymbol{S}}  % aggregate saving, Y - C (a row from v14.2.0)
 \ARKcommand{\SNrm}{S}
 \ARKcommand{\SFunc}{\mathrm{S}}
 \ARKcommand{\TLvl}{\boldsymbol{T}}
@@ -528,7 +528,8 @@
 \ARKcommand{\Risky}{\mathbf{R}}         % The return factor on the risky asset
 \ARKcommand{\risky}{\mathbf{r}}         % The arithmetic return rate E[\Risky] - 1
 \ARKcommand{\riskyELog}{\risky}         % The arithmetic return rate \Risky - 1
-\ARKcommand{\riskyELev}{\boldsymbol{r}} % The geometric  return rate \log \Risky
+\ARKcommand{\riskyELvl}{\boldsymbol{r}} % The geometric  return rate \log \Risky
+\ARKcommand{\riskyELev}{{\riskyELvl}}   % retired name (v15.4.0: no Lev names, owner 2026-12-01), an alias of \riskyELvl
 \ARKcommand{\riskyshare}{{\varsigma}}
 \ARKcommand{\splurge}{\gimel}  % share of income consumed off the top, outside the
                                % optimizing problem (HAFiscal). NOT \varsigma, which is
@@ -557,9 +558,10 @@
 \ARKcommand{\wage}{{\mathsf{w}}}
 
 % \TaxAmt (was T) retired (owner ruling 2026-10-22): T is only the terminal date (\prdT); used by no paper.
-\ARKcommand{\TaxRte}{\tau}
-\ARKcommand{\tax}{\tau}
-\ARKcommand{\taxFree}{\cancel{\tax}}
+\ARKcommand{\taxRte}{\tau}          % the tax rate (v15.5.0: lower case, as tau is; owner 2026-12-02)
+\ARKcommand{\TaxRte}{{\taxRte}}     % retired name (v15.5.0), an alias of \taxRte
+\ARKcommand{\tax}{{\taxRte}}        % retired name (v15.5.0), an alias of \taxRte
+\ARKcommand{\taxFree}{\cancel{\taxRte}}
 
 \ARKcommand{\Alt}{\grave}
 
@@ -578,9 +580,12 @@
 
 \ARKcommand{\EEndMap}{{\mathsf{E}}}
 
-\ARKcommand{\CEndFunc}{{\mathfrak{C}}}
-\ARKcommand{\cEndFunc}{{\mathfrak{c}}}
-\ARKcommand{\hNrmEnd}{{\mathfrak{h}}}  % end-of-period human wealth, h - 1 (owner ruling 2026-11-09)
+% Retired names (v15.1.0, owner 2026-11-28), kept as aliases of the ...Cntn macros (perch block below) until no
+% maintained document uses them. Braced, so an older \cEndFunc_{t} still compiles. Write \cCntn, \CCntn,
+% \hNrmCntn and \vCntn; with a period index, \cFunc_{\cntn,t} (a time index joins an existing subscript, last).
+\ARKcommand{\CEndFunc}{{\CCntn}}
+\ARKcommand{\cEndFunc}{{\cCntn}}
+\ARKcommand{\hNrmEnd}{{\hNrmCntn}}
 
 \ARKcommand{\uFuncInv}{\rotatebox{180}{$\uFunc$}}
 \ARKcommand{\muFuncInv}{{(\uFunc^{\prime})}^{-1}}  % inverse MARGINAL utility (was drawn the same as \uFuncInv)
@@ -671,8 +676,65 @@
 \ARKcommand{\VFuncCts}{\mathcal{V}} % value function in continuous time, beside the discrete-time \VFunc
 % Government (owner, 2026-11-17 22:55): per-household quantities, plain (rule B).
 \ARKcommand{\GovSpend}{X}          % government spending
-\ARKcommand{\TaxLev}{T}            % lump-sum tax; scoped: where a document writes the terminal period T, the tax moves
+\ARKcommand{\TaxLump}{\mathsf{T}}    % lump-sum tax, the total (v15.5.0: sans-serif, owner 2026-12-02)
+\ARKcommand{\taxLump}{\mathsf{t}}    % lump-sum tax per capita (v15.5.0)
+\ARKcommand{\TaxLvl}{T}            % retired name (v15.4.0 to v15.5.0): prints the old plain T; move each use to \TaxLump or \taxLump
+\ARKcommand{\TaxLev}{{\TaxLvl}}     % retired name (v15.4.0: no Lev names, owner 2026-12-01), an alias of \TaxLvl
+% Age (owner, 2026-11-21, as relayed): upright s, an exception to rule C at his request; was italic z in the
+% handout shortcuts (texmf-local), whose \providecommand defers to this.
+\ARKcommand{\age}{\mathrm{s}}       % age: periods since birth
 \ARKcommand{\Debt}{D}              % government debt
+% Growth (owner, 2026-11-18, as relayed): the course's growth module, now shared.
+\ARKcommand{\Knwl}{\mathcal{K}}     % aggregate stock of knowledge (Romer 1986); calligraphic, plain
+\ARKcommand{\BalGroEndog}{\mathsf{G}}  % endogenous growth factor; scoped: prints as \PermGroFac
+\ARKcommand{\balGroEndog}{\mathsf{g}}  % endogenous growth rate; scoped: prints as \PermGroRte
+\ARKcommand{\hCap}{\mathsf{h}}      % human capital per worker (Lucas 1988)
+\ARKcommand{\hCapAvg}{\hCap_{\mathrm{a}}} % its economy-wide average, which firms take as given
+\ARKcommand{\extElas}{\eta}         % elasticity of a firm's output w.r.t. an aggregate stock it takes as given
+\ARKcommand{\hCapProd}{\phi}        % productivity of study time; scoped: phi is \eprem elsewhere
+\ARKcommand{\kBroad}{\widehat{\kLvl}}    % broad capital (Lucas 1988), k^alpha h^(1-alpha): Rebelo's capital under a wide hat (v15.5.0)
+\ARKcommand{\PtyBroad}{\widehat{\PtyAgg}} % the productivity that multiplies broad capital, A l^(1-alpha) (v15.5.0)
+\ARKcommand{\labShare}{\nu}         % labor's Cobb-Douglas exponent (its share only if alpha + nu = 1)
+% Survival-inclusive rates (the ring rule), for Blanchard's perpetual youth; d is \diePrb.
+\ARKcommand{\rfreeEff}{\mathring{\mathsf{r}}}  % r + d, the rate partner of \RfreeEff (\rfree written out: it has no row)
+\ARKcommand{\discRteEff}{\mathring{\discRte}} % vartheta + d
+\ARKcommand{\PDVEff}{\mathring{\mathbb{P}}}    % present value at \rfreeEff (\PDV written out: it has no row)
+% TractableBufferStock (owner, 2026-11-18, as relayed): its own objects, now shared; also \vEndFunc and \PIHMPC.
+% The ring rows (...hFix) are scoped away from the survival ring (accent-locality).
+\ARKcommand{\WGroFachFix}{\mathring{\WGroFac}}
+\ARKcommand{\WGroRtehFix}{\mathring{\WGroRte}}
+\ARKcommand{\GPFachFix}{\APFac_{\WGroFachFix}}
+\ARKcommand{\GPRtehFix}{\thorn_{\WGroRtehFix}}
+\ARKcommand{\FHWChFix}{\text{FHWC}_{\WGroFachFix}}
+\ARKcommand{\GIChFix}{\text{GIC}_{\WGroFachFix}}
+\ARKcommand{\DiscFacMaxGIChFix}{\bar{\DiscFac}_{\GIChFix}}
+\ARKcommand{\EmpLbl}{\mathrm{e}}
+\ARKcommand{\UnempLbl}{\mathrm{u}}
+\ARKcommand{\aNrmE}{\aNrm^{\EmpLbl}}
+\ARKcommand{\bNrmE}{\bNrm^{\EmpLbl}}
+\ARKcommand{\cNrmE}{\cNrm^{\EmpLbl}}
+\ARKcommand{\cNrmU}{\cNrm^{\UnempLbl}}
+\ARKcommand{\mNrmE}{\mNrm^{\EmpLbl}}
+\ARKcommand{\mNrmU}{\mNrm^{\UnempLbl}}
+\ARKcommand{\vNrmE}{\vNrm^{\EmpLbl}}
+\ARKcommand{\MPCE}{\MPC^{\EmpLbl}}
+\ARKcommand{\cTrgNrm}{\TargetNrm{\cNrm}}
+\ARKcommand{\bTrgNrm}{\TargetNrm{\bNrm}}
+\ARKcommand{\vTrgNrm}{\TargetNrm{\vNrm}}
+\ARKcommand{\FHWCWGro}{\text{FHWC}_{\WGroFac}}
+\ARKcommand{\GICWGro}{\text{GIC}_{\WGroFac}}
+\ARKcommand{\DiscFacMaxRIC}{\bar{\DiscFac}_{\text{RIC}}}
+\ARKcommand{\DiscFacMaxGICTBS}{\bar{\DiscFac}_{\text{TBS}}}
+\ARKcommand{\DiscFacMaxGICWGro}{\bar{\DiscFac}_{\GICWGro}}
+\ARKcommand{\DiscFacMaxGICWhenFHWCTBSHolds}{\bar{\DiscFac}_{\text{FHW}}}
+\ARKcommand{\prudEx}{\mathfrak{p}}
+\ARKcommand{\cGap}{\nabla}
+\ARKcommand{\cLocusSlope}{\mathfrak{z}}
+\ARKcommand{\WGroShortfall}{\mathfrak{a}}
+\ARKcommand{\vEndFunc}{{\vCntn}}  % retired name (v15.1.0), an alias of \vCntn
+\ARKcommand{\vMultUnemp}{\mathfrak{v}}
+\ARKcommand{\PIHMPC}{\varkappa}
+\ARKcommand{\uPPP}{\mathrm{u}^{\prime\prime\prime}}
 
 % agg vs ind?  upper vs lower conflicts with upper vs lower for factors and rates
 
@@ -699,7 +761,7 @@
 \ARKcommand{\avg}{\bar}
 \ARKcommand{\Max}{\overline}
 \ARKcommand{\Min}{\underline}
-\ARKcommand{\Rnd}{\tilde}
+\ARKcommand{\Rnd}{\tilde}   % random, \Rnd{\PermGroFac}; a registry row from v14.5.0 (owner ruling 2026-11-25)
 \ARKcommand{\Opt}{\breve}
 \ARKcommand{\Lvl}{\boldsymbol}
 
@@ -785,7 +847,12 @@
 \ARKcommand{\vArvlNxt}{\vFunc\sb{\ArvlNxt}}
 \ARKcommand{\vDcsn}{\vFunc\sb{\Dcsn}}
 \ARKcommand{\vCntn}{\vFunc\sb{\Cntn}}
+\ARKcommand{\VCntn}{\VFunc\sb{\Cntn}}
+% The end-of-period (continuation) consumed function, its capital, and human wealth (v15.1.0). Unbraced, like
+% \vCntn, so a superscript stacks over the mark: \cCntn^{a}. With a period index write \cFunc_{\cntn,t}.
 \ARKcommand{\cCntn}{\cFunc\sb{\Cntn}}
+\ARKcommand{\CCntn}{\CFunc\sb{\Cntn}}
+\ARKcommand{\hNrmCntn}{\hNrm\sb{\Cntn}}  % end-of-period human wealth, h - 1
 
 % Expectations at perches
 \ARKcommand{\ExCntn}{\Ex\sb{\Cntn}}
