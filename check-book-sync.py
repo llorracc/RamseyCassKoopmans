@@ -77,6 +77,8 @@ CROSS_CHAPTER = {
     '#sec:HamiltonianVSDiscrete': 'https://intertemporal-choice.github.io/content/appendices/mathematical/hamiltonianvsdiscrete/',
     '#eq:uceqvk': 'https://intertemporal-choice.github.io/content/appendices/mathematical/hamiltonianvsdiscrete/#eq-uceqvk',
     '#eq:lamgrow': 'https://intertemporal-choice.github.io/content/appendices/mathematical/hamiltonianvsdiscrete/#eq-lamgrow',
+    # The costate note's link (book #212 [rck-costate-euler], 3a82d81).
+    '#sec:HVD-CostateLimit': 'https://intertemporal-choice.github.io/content/appendices/mathematical/hamiltonianvsdiscrete/#sec-hvd-costatelimit',
     '#sec:Endogenous': 'https://intertemporal-choice.github.io/content/growth/endogenous/',
     '#sec:decentralizingrck': 'https://intertemporal-choice.github.io/content/growth/decentralizingrck/',
     '#sec:RCKWithGov': 'https://intertemporal-choice.github.io/content/growth/rckwithgov/',
