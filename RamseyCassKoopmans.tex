@@ -36,17 +36,17 @@
 
 The economy has a perfectly competitive production sector that uses a constant-returns-to-scale Cobb-Douglas production function\marginFootnote{States and controls are functions of time; time subscripts appear only where clarity needs them.}
 \begin{equation}\begin{gathered}\begin{aligned}
-                   \yLvl & =  \FFunc(\kLvl,\PtyLab \NLvl) = \kLvl^{\kapShare}(\PtyLab \NLvl)^{1-\kapShare}
+                   \yLvl & =  \ProdFunc(\kLvl,\PtyLab \NLvl) = \kLvl^{\kapShare}(\PtyLab \NLvl)^{1-\kapShare}
 \end{aligned}\end{gathered}\end{equation}
 to produce output using capital and labor.  Under perfect competition firms must make zero profits in equilibrium, which means, by \href{https://intertemporal-choice.github.io/content/appendices/mathematical/mathfactslist/\#fact-eulerstheorem}{Euler's theorem}, that\marginFootnote{All of output goes to labor and capital; nothing is left to pay for research that raises productivity. \href{https://intertemporal-choice.github.io/content/growth/endogenous/}{What Endogenous Growth Requires} starts here.}
 \begin{equation}
-  \yLvl = \FFunc_{\kLvl}\kLvl + \FFunc_{\NLvl}\NLvl , \qquad \FFunc_{\kLvl} \equiv \partial\yLvl/\partial\kLvl , \quad \FFunc_{\NLvl} \equiv \partial\yLvl/\partial\NLvl . \label{eq:RCK-outputExhausted}
+  \yLvl = \ProdFunc_{\kLvl}\kLvl + \ProdFunc_{\NLvl}\NLvl , \qquad \ProdFunc_{\kLvl} \equiv \partial\yLvl/\partial\kLvl , \quad \ProdFunc_{\NLvl} \equiv \partial\yLvl/\partial\NLvl . \label{eq:RCK-outputExhausted}
 \end{equation}
 Labor supply is inelastic, so labor hours are the population, $\NLvl$, which increases exogenously at a constant rate\marginFootnote{The population growth rate is written $\PopnGroRte$: $\PopnGroFac$ is the population's growth factor and $\lnat$ is the natural log, so $\PopnGroRte = \log \PopnGroFac$.}
 \begin{equation}\begin{gathered}\begin{aligned}
   \dot{\NLvl}/\NLvl & =  \PopnGroRte ,
 \end{aligned}\end{gathered}\end{equation}
-and $\PtyLab$ is an index of labor productivity that grows at rate\marginFootnote{Labor-augmenting (Harrod-neutral): $\PtyLab$ multiplies labor, $\FFunc(\kLvl,\PtyLab \NLvl)$. Unless production is Cobb-Douglas, only this kind of progress allows a steady state \citep{uzawaNeutral}.}
+and $\PtyLab$ is an index of labor productivity that grows at rate\marginFootnote{Labor-augmenting (Harrod-neutral): $\PtyLab$ multiplies labor, $\ProdFunc(\kLvl,\PtyLab \NLvl)$. Unless production is Cobb-Douglas, only this kind of progress allows a steady state \citep{uzawaNeutral}.}
 \begin{equation}\begin{gathered}\begin{aligned}
   \dot{\PtyLab }/\PtyLab  & =  \PtyGroRte.
 \end{aligned}\end{gathered}\end{equation}
@@ -66,22 +66,22 @@ A plain letter is its bold level divided by efficiency units,\marginFootnote{NOT
 \end{equation}
 so dividing \eqref{eq:Kdotlevel} by $\PtyLab \NLvl$ and using it gives
 \begin{equation}
-  \dot{\kNrm} = \fFunc(\kNrm) - \cNrm - (\PtyGroRte +\PopnGroRte+\deprRte) \kNrm . \label{eq:RCK-kdot}
+  \dot{\kNrm} = \prodFunc(\kNrm) - \cNrm - (\PtyGroRte +\PopnGroRte+\deprRte) \kNrm . \label{eq:RCK-kdot}
 \end{equation}
 
 A steady state is a point where $\dot{\kNrm} = 0$, so that
 \begin{equation}
-  \cNrm = \fFunc(\kNrm) - (\PtyGroRte +\PopnGroRte+\deprRte) \kNrm . \label{eq:RCK-cSteadyState}
+  \cNrm = \prodFunc(\kNrm) - (\PtyGroRte +\PopnGroRte+\deprRte) \kNrm . \label{eq:RCK-cSteadyState}
 \end{equation}
 A first candidate for the best steady state is the one with the highest $\cNrm$. Maximizing steady-state consumption with respect to $\kNrm$ requires
 \begin{equation*}
-  \frac{d\cNrm}{d\kNrm} = \fFunc^{\prime}(\kNrm) - (\PtyGroRte +\PopnGroRte+\deprRte) = 0 ,
+  \frac{d\cNrm}{d\kNrm} = \prodFunc^{\prime}(\kNrm) - (\PtyGroRte +\PopnGroRte+\deprRte) = 0 ,
 \end{equation*}
-and since $d^{2}\cNrm/d\kNrm^{2} = \fFunc^{\prime\prime}(\kNrm) < 0$, this is a maximum. The capital stock that satisfies it, $\GoldRule{\kNrm}$, obeys the ``golden rule'' of \citet{phelps:golden}:\marginFootnote{Phelps's reason: every generation does unto its successors what it would want its ancestors to have done unto it. But what is equalized is consumption per efficiency unit, and the Gospels never have Jesus say ``do unto your successor efficiency units as you, an efficiency unit, would like your ancestral efficiency units to have done unto you.'' Keep reading.}
+and since $d^{2}\cNrm/d\kNrm^{2} = \prodFunc^{\prime\prime}(\kNrm) < 0$, this is a maximum. The capital stock that satisfies it, $\GoldRule{\kNrm}$, obeys the ``golden rule'' of \citet{phelps:golden}:\marginFootnote{Phelps's reason: every generation does unto its successors what it would want its ancestors to have done unto it. But what is equalized is consumption per efficiency unit, and the Gospels never have Jesus say ``do unto your successor efficiency units as you, an efficiency unit, would like your ancestral efficiency units to have done unto you.'' Keep reading.}
 \begin{equation}
-  \fFunc^{\prime}(\GoldRule{\kNrm}) = \PtyGroRte +\PopnGroRte+\deprRte . \label{eq:RCK-goldenRule}
+  \prodFunc^{\prime}(\GoldRule{\kNrm}) = \PtyGroRte +\PopnGroRte+\deprRte . \label{eq:RCK-goldenRule}
 \end{equation}
-One more unit of $\kNrm$ adds $\fFunc^{\prime}(\kNrm)$ to output, but holding it steady as effective labor grows and capital depreciates takes $\PtyGroRte +\PopnGroRte+\deprRte$ more investment; consumption is highest where the two are equal. With the Cobb-Douglas $\fFunc(\kNrm) = \kNrm^{\kapShare}$, the golden rule is
+One more unit of $\kNrm$ adds $\prodFunc^{\prime}(\kNrm)$ to output, but holding it steady as effective labor grows and capital depreciates takes $\PtyGroRte +\PopnGroRte+\deprRte$ more investment; consumption is highest where the two are equal. With the Cobb-Douglas $\prodFunc(\kNrm) = \kNrm^{\kapShare}$, the golden rule is
 \begin{equation}
   \GoldRule{\kNrm} = \left(\kapShare/(\PtyGroRte +\PopnGroRte+\deprRte)\right)^{1/(1-\kapShare)} . \label{eq:RCK-goldenRuleCobbDouglas}
 \end{equation}
@@ -150,21 +150,21 @@ which can be differentiated with respect to time to obtain
 The \href{https://intertemporal-choice.github.io/content/appendices/mathematical/hamiltonianvsdiscrete/\#eq-lamgrow}{current-value Hamiltonian optimization condition} for capital, the costate equation, requires:\marginFootnote{The costate equation is the discrete-time Euler equation, $\VFunc^{\prime}(\mNrm_{t})=\DiscFac\Rfree_{t+1}\VFunc^{\prime}(\mNrm_{t+1})$, taken to continuous time: as the period shrinks, the growth rate of the marginal value of capital, $\vk=\VFuncCts'(\kNrm)$, becomes the discount rate less the net return on capital. So $\vk$ falls, and consumption rises, when capital earns more than the discount rate. \href{https://intertemporal-choice.github.io/content/appendices/mathematical/hamiltonianvsdiscrete/\#sec-hvd-costatelimit}{Ramsey Growth in Discrete and Continuous Time} takes the limit step by step.}
 \begin{equation}\begin{gathered}\begin{aligned}
   \dot{\vk} & =  (\discRte-(1-\CRRA)\PtyGroRte)\vk - \partial \Ham/\partial \kNrm  \\
-                & =  (\discRte-(1-\CRRA)\PtyGroRte)\vk - \vk (\fFunc^{\prime}(\kNrm) - (\PopnGroRte+\PtyGroRte+\deprRte))  \\
-  \dot{\vk}/{\vk} & =  \discRte+\PopnGroRte+\deprRte+\CRRA \PtyGroRte-\fFunc^{\prime}(\kNrm) .
+                & =  (\discRte-(1-\CRRA)\PtyGroRte)\vk - \vk (\prodFunc^{\prime}(\kNrm) - (\PopnGroRte+\PtyGroRte+\deprRte))  \\
+  \dot{\vk}/{\vk} & =  \discRte+\PopnGroRte+\deprRte+\CRRA \PtyGroRte-\prodFunc^{\prime}(\kNrm) .
 \end{aligned}\end{gathered}\end{equation}
 
 Since \eqref{eq:RCK-H1A} and \eqref{eq:RCK-margUtilDot} give $\dot{\vk}/\vk = -\CRRA\dot{\cNrm}/\cNrm$, this is
 \begin{equation}
-  \dot{\cNrm}/\cNrm = \CRRA^{-1}(\fFunc^{\prime}(\kNrm)-(\PopnGroRte+\deprRte)-\discRte - \CRRA \PtyGroRte), \label{eq:cdotOc}
+  \dot{\cNrm}/\cNrm = \CRRA^{-1}(\prodFunc^{\prime}(\kNrm)-(\PopnGroRte+\deprRte)-\discRte - \CRRA \PtyGroRte), \label{eq:cdotOc}
 \end{equation}
-or, with $\rfree \equiv \fFunc^{\prime}(\kNrm) - \deprRte$ the interest rate, $\dot{\cNrm}/\cNrm = \CRRA^{-1}(\rfree - \discRte - \PopnGroRte) - \PtyGroRte$.
+or, with $\rfree \equiv \prodFunc^{\prime}(\kNrm) - \deprRte$ the interest rate, $\dot{\cNrm}/\cNrm = \CRRA^{-1}(\rfree - \discRte - \PopnGroRte) - \PtyGroRte$.
 
 This Euler equation is called the ``Keynes-Ramsey rule,'' because Ramsey derived it
 with an explanation attributed to Keynes.
-Apart from the $-\PtyGroRte$, which comes from measuring consumption per efficiency unit, it is like \href{https://intertemporal-choice.github.io/content/consumption/perfforesightcrra/#eq-pfcrra-cgrow}{the Euler equation in the perfect foresight CRRA model} in continuous time, with two differences: the return that matters is $\rfree-\PopnGroRte$ rather than $\rfree$, because population growth dilutes each person's capital, and that return varies over time as $\fFunc^{\prime}(\kNrm)$ does.
+Apart from the $-\PtyGroRte$, which comes from measuring consumption per efficiency unit, it is like \href{https://intertemporal-choice.github.io/content/consumption/perfforesightcrra/#eq-pfcrra-cgrow}{the Euler equation in the perfect foresight CRRA model} in continuous time, with two differences: the return that matters is $\rfree-\PopnGroRte$ rather than $\rfree$, because population growth dilutes each person's capital, and that return varies over time as $\prodFunc^{\prime}(\kNrm)$ does.
 
-Since per capita consumption is $\cLvl/\NLvl = \cNrm \PtyLab$, it grows at $\dot{\cNrm}/\cNrm + \PtyGroRte = \CRRA^{-1}(\fFunc^{\prime}(\kNrm)-(\PopnGroRte+\deprRte)-\discRte)$: the same formula, as a function of $\kNrm$, as in the model with no productivity growth, the \hyperref[eq:cdotOc]{Euler equation} with $\PtyGroRte=0$. Productivity growth matters only through $\kNrm$.
+Since per capita consumption is $\cLvl/\NLvl = \cNrm \PtyLab$, it grows at $\dot{\cNrm}/\cNrm + \PtyGroRte = \CRRA^{-1}(\prodFunc^{\prime}(\kNrm)-(\PopnGroRte+\deprRte)-\discRte)$: the same formula, as a function of $\kNrm$, as in the model with no productivity growth, the \hyperref[eq:cdotOc]{Euler equation} with $\PtyGroRte=0$. Productivity growth matters only through $\kNrm$.
 
 \section{The Steady State}\label{sec:RCK-SteadyState}
 
@@ -174,12 +174,12 @@ and capital all grow at rate $\PtyGroRte$.\marginFootnote{\citet{ghosDespiteUzaw
 
 $\dot{\cNrm}/\cNrm = 0$ implies that at the steady-state value of $\Steady{\kNrm}$,
 \begin{equation}
-  \fFunc^{\prime}(\Steady{\kNrm}) = \discRte +\PopnGroRte+\deprRte+\CRRA \PtyGroRte . \label{eq:RCK-modGoldenRule}
+  \prodFunc^{\prime}(\Steady{\kNrm}) = \discRte +\PopnGroRte+\deprRte+\CRRA \PtyGroRte . \label{eq:RCK-modGoldenRule}
 \end{equation}
 
-This is what \citet{cassTurnpike} named the ``modified golden rule.''\marginFootnote{Maximizing per person instead of per efficiency unit doesn't help. The trouble is balanced growth itself, which assumes productivity grows forever. If AI brought a century of rapid progress and then $\PtyLab$ stopped growing, the (relative) opulence of the post-transition generations after it would justify consuming much more now. Just sayin'.} Comparing it with the \hyperref[eq:RCK-goldenRule]{golden rule}, $\fFunc^{\prime}(\Steady{\kNrm}) - \fFunc^{\prime}(\GoldRule{\kNrm}) = \discRte - (1-\CRRA)\PtyGroRte$, so $\Steady{\kNrm} < \GoldRule{\kNrm}$ exactly when $\discRte > (1-\CRRA)\PtyGroRte$: the assumption that keeps the planner's objective finite also rules out accumulating more capital than the golden rule.
+This is what \citet{cassTurnpike} named the ``modified golden rule.''\marginFootnote{Maximizing per person instead of per efficiency unit doesn't help. The trouble is balanced growth itself, which assumes productivity grows forever. If AI brought a century of rapid progress and then $\PtyLab$ stopped growing, the (relative) opulence of the post-transition generations after it would justify consuming much more now. Just sayin'.} Comparing it with the \hyperref[eq:RCK-goldenRule]{golden rule}, $\prodFunc^{\prime}(\Steady{\kNrm}) - \prodFunc^{\prime}(\GoldRule{\kNrm}) = \discRte - (1-\CRRA)\PtyGroRte$, so $\Steady{\kNrm} < \GoldRule{\kNrm}$ exactly when $\discRte > (1-\CRRA)\PtyGroRte$: the assumption that keeps the planner's objective finite also rules out accumulating more capital than the golden rule.
 
-Using $\fFunc^{\prime}(\kNrm) = \kapShare \kNrm^{\kapShare-1}$, the modified golden rule gives an analytical formula for the steady state:
+Using $\prodFunc^{\prime}(\kNrm) = \kapShare \kNrm^{\kapShare-1}$, the modified golden rule gives an analytical formula for the steady state:
 \begin{equation}\begin{gathered}\begin{aligned}
   \kapShare \Steady{\kNrm}^{\kapShare-1} & =  \discRte +\PopnGroRte+\deprRte+\CRRA \PtyGroRte  \\
   \Steady{\kNrm} & =  \left(\frac{\kapShare}{\discRte +\PopnGroRte+\deprRte+\CRRA \PtyGroRte}\right)^{\frac{1}{1-\kapShare}} . \label{eq:RCK-kSteadyCobbDouglas}
@@ -195,10 +195,10 @@ does not. The usual tool for analyzing it is a \href{https://en.wikipedia.org/wi
 The first step is to find where the system's differential equations are
 zero. By \eqref{eq:RCK-kdot}, $\dot{\kNrm}=0$ implies
 \begin{equation}\begin{gathered}\begin{aligned}
-  \cNrm & =  \fFunc(\kNrm) - (\PtyGroRte +\PopnGroRte+\deprRte) \kNrm , \label{eq:RCK-kdotEq0}
+  \cNrm & =  \prodFunc(\kNrm) - (\PtyGroRte +\PopnGroRte+\deprRte) \kNrm , \label{eq:RCK-kdotEq0}
 \end{aligned}\end{gathered}\end{equation}
 and the $\dot{\cNrm}/\cNrm=0$ locus is the constant $\Steady{\kNrm}$ found above.
-The two loci, drawn in figure~\ref{fig:RamseySSPlot} for two rates of productivity growth, divide the diagram into four regions, and the same two equations give the direction of motion in each. Above the $\dot{\kNrm}=0$ locus, consumption takes more than \eqref{eq:RCK-kdotEq0} leaves room for, so by \eqref{eq:RCK-kdot} $\dot{\kNrm}<0$; below it, $\dot{\kNrm}>0$. To the left of $\Steady{\kNrm}$, $\fFunc^{\prime}(\kNrm)$ is above its steady-state value, because $\fFunc^{\prime\prime}<0$, so by \eqref{eq:cdotOc} $\dot{\cNrm}>0$; to the right of $\Steady{\kNrm}$, $\dot{\cNrm}<0$. So the economy moves:
+The two loci, drawn in figure~\ref{fig:RamseySSPlot} for two rates of productivity growth, divide the diagram into four regions, and the same two equations give the direction of motion in each. Above the $\dot{\kNrm}=0$ locus, consumption takes more than \eqref{eq:RCK-kdotEq0} leaves room for, so by \eqref{eq:RCK-kdot} $\dot{\kNrm}<0$; below it, $\dot{\kNrm}>0$. To the left of $\Steady{\kNrm}$, $\prodFunc^{\prime}(\kNrm)$ is above its steady-state value, because $\prodFunc^{\prime\prime}<0$, so by \eqref{eq:cdotOc} $\dot{\cNrm}>0$; to the right of $\Steady{\kNrm}$, $\dot{\cNrm}<0$. So the economy moves:
 \begin{itemize}
 \item up and to the right, below the $\dot{\kNrm}=0$ locus and to the left of $\Steady{\kNrm}$;
 \item up and to the left, above the locus and to the left of $\Steady{\kNrm}$;
@@ -227,13 +227,13 @@ Figure~\ref{fig:RamseySaddlePlot} shows three paths for $\cNrm$ and $\kNrm$ that
 Why exactly one path? The steady state is a saddle point. Near it, the dynamics are those of the linearized system, whose Jacobian matrix, the derivatives of $\dot{\kNrm}$ and $\dot{\cNrm}$ with respect to $\kNrm$ and $\cNrm$ at the steady state, is
 \begin{equation}
   \begin{pmatrix} \partial\dot{\kNrm}/\partial\kNrm & \partial\dot{\kNrm}/\partial\cNrm \\ \partial\dot{\cNrm}/\partial\kNrm & \partial\dot{\cNrm}/\partial\cNrm \end{pmatrix}
-  = \begin{pmatrix} \discRte-(1-\CRRA)\PtyGroRte & -1 \\ \Steady{\cNrm}\fFunc^{\prime\prime}(\Steady{\kNrm})/\CRRA & 0 \end{pmatrix} . \label{eq:RCK-Jacobian}
+  = \begin{pmatrix} \discRte-(1-\CRRA)\PtyGroRte & -1 \\ \Steady{\cNrm}\prodFunc^{\prime\prime}(\Steady{\kNrm})/\CRRA & 0 \end{pmatrix} . \label{eq:RCK-Jacobian}
 \end{equation}
-The top left entry is $\fFunc^{\prime}(\Steady{\kNrm})-(\PtyGroRte+\PopnGroRte+\deprRte)$, simplified with the \hyperref[eq:RCK-modGoldenRule]{modified golden rule}. The bottom right entry is zero because $\dot{\cNrm}$ is proportional to $\fFunc^{\prime}(\kNrm)-(\discRte+\PopnGroRte+\deprRte+\CRRA\PtyGroRte)$, which is zero at the steady state. The determinant, the product of the two eigenvalues, is $\Steady{\cNrm}\fFunc^{\prime\prime}(\Steady{\kNrm})/\CRRA<0$, so one eigenvalue is negative and the other positive. In the direction that belongs to the positive one, the economy moves away from the steady state; in the direction that belongs to the negative one, it converges. Capital cannot jump, but consumption can, so from each $\kNrm_{0}$ exactly one $\cNrm_{0}$ starts the economy in the converging direction: the saddle path.
+The top left entry is $\prodFunc^{\prime}(\Steady{\kNrm})-(\PtyGroRte+\PopnGroRte+\deprRte)$, simplified with the \hyperref[eq:RCK-modGoldenRule]{modified golden rule}. The bottom right entry is zero because $\dot{\cNrm}$ is proportional to $\prodFunc^{\prime}(\kNrm)-(\discRte+\PopnGroRte+\deprRte+\CRRA\PtyGroRte)$, which is zero at the steady state. The determinant, the product of the two eigenvalues, is $\Steady{\cNrm}\prodFunc^{\prime\prime}(\Steady{\kNrm})/\CRRA<0$, so one eigenvalue is negative and the other positive. In the direction that belongs to the positive one, the economy moves away from the steady state; in the direction that belongs to the negative one, it converges. Capital cannot jump, but consumption can, so from each $\kNrm_{0}$ exactly one $\cNrm_{0}$ starts the economy in the converging direction: the saddle path.
 
 On the saddle path near the steady state, the gap $\kNrm-\Steady{\kNrm}$ shrinks at a constant rate, the absolute value of the negative eigenvalue:
 \begin{equation}
-  \frac{1}{2}\left(\sqrt{(\discRte-(1-\CRRA)\PtyGroRte)^{2}-4\Steady{\cNrm}\fFunc^{\prime\prime}(\Steady{\kNrm})/\CRRA}-(\discRte-(1-\CRRA)\PtyGroRte)\right) . \label{eq:RCK-convergenceSpeed}
+  \frac{1}{2}\left(\sqrt{(\discRte-(1-\CRRA)\PtyGroRte)^{2}-4\Steady{\cNrm}\prodFunc^{\prime\prime}(\Steady{\kNrm})/\CRRA}-(\discRte-(1-\CRRA)\PtyGroRte)\right) . \label{eq:RCK-convergenceSpeed}
 \end{equation}
 This is the model's speed of convergence. With the notebook's parameters it is 0.14: the gap closes at 14 percent a year, so half of it is gone in five years. \citet{barro&salaimartin:book}, chapter 2, compare the speed with the roughly 2 percent a year that they estimate across countries and across regions within countries. With the notebook's other parameters, the model's speed is that low only if capital's share $\kapShare$ is about 0.8, far above the notebook's 0.3.
 
